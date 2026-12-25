@@ -1,0 +1,27 @@
+name: Restore og.jpg
+on:
+  push:
+    branches: [main]
+    paths:
+      - og.jpg.b64
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode og.jpg
+        run: |
+          base64 -d og.jpg.b64 > og.jpg
+          file og.jpg
+          sha256sum og.jpg
+      - name: Commit binary
+        run: |
+          git rm -q og.jpg.b64
+          git add og.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restore binary og.jpg"
+          git push
