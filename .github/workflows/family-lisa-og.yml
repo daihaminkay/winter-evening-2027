@@ -1,0 +1,24 @@
+name: Add family-lisa og.jpg
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/family-lisa-og.yml
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          test ! -e family-lisa/og.jpg
+          cp og.jpg family-lisa/og.jpg
+          test "$(git hash-object family-lisa/og.jpg)" = "3988d8f824dc2bf85b6c7fa7df251e316b7481eb"
+          git add family-lisa/og.jpg
+          git rm -q .github/workflows/family-lisa-og.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add binary og.jpg to family-lisa"
+          git push
